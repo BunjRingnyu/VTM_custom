@@ -174,6 +174,10 @@ protected:
   bool      m_printFrameMSE;
   bool      m_printSequenceMSE;
   bool      m_cabacZeroWordPaddingEnabled;
+  
+  bool      m_useVarianceSplit; 
+  bool      m_useHogSplit;
+  bool      m_useHogOriSplit;
 
 #if JVET_S0179_CONDITIONAL_SIGNAL_GCI
   bool      m_gciPresentFlag;

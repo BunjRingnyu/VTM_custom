@@ -114,6 +114,10 @@ public:
   bool  encode();                               ///< main encoding function
 
   void  outputAU( const AccessUnit& au );
+  
+  bool      m_useVarianceSplit; 
+  bool      m_useHogSplit;
+  bool      m_useHogOriSplit  
 
 #if JVET_O0756_CALCULATE_HDRMETRICS
   std::chrono::duration<long long, ratio<1, 1000000000>> getMetricTime()    const { return m_metricTime; };

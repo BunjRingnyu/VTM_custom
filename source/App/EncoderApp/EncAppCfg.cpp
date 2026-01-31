@@ -1481,6 +1481,17 @@ bool EncAppCfg::parseCfg( int argc, char* argv[] )
   ( "NumPTLsInVPS",                                   m_numPtlsInVps,                               1, "Number of profile_tier_level structures in VPS" )
   ( "AvoidIntraInDepLayers",                          m_avoidIntraInDepLayer,                    true, "Replaces I pictures in dependent layers with B pictures" )
   ( "MaxTidILRefPicsPlus1",                           m_cfgVPSParameters.m_maxTidILRefPicsPlus1,   -1, "Maximum temporal ID for inter-layer reference pictures plus 1, 0 for IRAP only" )
+  
+  
+  ("UseVarianceSplit", m_useVarianceSplit, false,
+  "Enable variance-based CU splitting")
+
+  ("UseHogSplit", m_useHogSplit, false,
+   "Enable HOG-based CU splitting")
+
+ ("UseHogOriSplit", m_useHogOriSplit, false,
+  "Enable HOG orientation-based CU splitting")  
+
     ;
 
   opts.addOptions()
@@ -3834,6 +3845,12 @@ bool EncAppCfg::xCheckParameter()
   xConfirmPara(m_useColorTrans && (m_log2MaxTbSize == 6), "Log2MaxTbSize must be less than 6 when ACT is enabled, otherwise ACT needs to be disabled");
 
   xConfirmPara(m_uiCTUSize <= 32 && (m_log2MaxTbSize == 6), "Log2MaxTbSize must be less than 6 when CTU size is 32");
+  
+  
+	m_cEncCfg.m_useVarianceSplit = m_useVarianceSplit;
+	m_cEncCfg.m_useHogSplit      = m_useHogSplit;
+	m_cEncCfg.m_useHogOriSplit   = m_useHogOriSplit;
+
 
 
 #undef xConfirmPara
