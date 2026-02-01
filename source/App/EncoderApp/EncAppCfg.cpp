@@ -1489,8 +1489,11 @@ bool EncAppCfg::parseCfg( int argc, char* argv[] )
   ("UseHogSplit", m_useHogSplit, false,
    "Enable HOG-based CU splitting")
 
- ("UseHogOriSplit", m_useHogOriSplit, false,
-  "Enable HOG orientation-based CU splitting")  
+  ("UseHogOriSplit", m_useHogOriSplit, false,
+   "Enable HOG orientation-based CU splitting")  
+   
+  ("UseCU64Split", m_useCU64Split, false,
+   "Enable CU64 variance split")  
 
     ;
 
@@ -3845,11 +3848,7 @@ bool EncAppCfg::xCheckParameter()
   xConfirmPara(m_useColorTrans && (m_log2MaxTbSize == 6), "Log2MaxTbSize must be less than 6 when ACT is enabled, otherwise ACT needs to be disabled");
 
   xConfirmPara(m_uiCTUSize <= 32 && (m_log2MaxTbSize == 6), "Log2MaxTbSize must be less than 6 when CTU size is 32");
-  
-  
-	m_cEncCfg.m_useVarianceSplit = m_useVarianceSplit;
-	m_cEncCfg.m_useHogSplit      = m_useHogSplit;
-	m_cEncCfg.m_useHogOriSplit   = m_useHogOriSplit;
+
 
 
 

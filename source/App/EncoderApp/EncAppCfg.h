@@ -86,11 +86,13 @@ protected:
   std::string m_bitstreamFileName;                            ///< output bitstream file
   std::string m_reconFileName;                                ///< output reconstruction file
   
-  //ALGO 
+  // Algos 
   
-  bool m_useVarianceSplit;
-  bool m_useHogSplit;
-  bool m_useHogOriSplit;
+  bool m_useVarianceSplit = false;
+  bool m_useHogSplit      = false;
+  bool m_useHogOriSplit   = false;
+  bool m_useCU64Split     = false; 
+
 
   // Lambda modifiers
   double    m_adLambdaModifier[ MAX_TLAYER ];                 ///< Lambda modifier array for each temporal layer

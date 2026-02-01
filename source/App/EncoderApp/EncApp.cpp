@@ -663,6 +663,19 @@ void EncApp::xInitLibCfg()
 #endif
   m_cEncLib.setRDpenalty                                         ( m_rdPenalty );
   m_cEncLib.setCTUSize                                           ( m_uiCTUSize );
+  
+  m_cEncLib.setUseVarianceSplit									( m_useVarianceSplit );
+  m_cEncLib.setUseHogSplit     									( m_useHogSplit );
+  m_cEncLib.setUseHogOriSplit  									( m_useHogOriSplit );
+  m_cEncLib.setUseCU64Split 								    ( m_useCU64Split );
+
+  
+  
+  
+  
+  
+  
+  
   m_cEncLib.setSubPicInfoPresentFlag                             ( m_subPicInfoPresentFlag );
   if(m_subPicInfoPresentFlag)
   {
@@ -830,6 +843,11 @@ void EncApp::xInitLibCfg()
   m_cEncLib.setLog2ParallelMergeLevelMinus2(m_log2ParallelMergeLevel - 2);
   m_cEncLib.setMixedLossyLossless(m_mixedLossyLossless);
   m_cEncLib.setSliceLosslessArray(m_sliceLosslessArray);
+  
+  
+  
+  
+  
 
   //====== Tiles and Slices ========
   m_cEncLib.setNoPicPartitionFlag( !m_picPartitionFlag );

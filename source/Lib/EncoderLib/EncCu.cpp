@@ -72,6 +72,26 @@ EncCu::EncCu() : m_GeoModeTest
 
 void EncCu::create( EncCfg* encCfg )
 {
+	
+	
+static bool once = false;
+if( !once )
+{
+  once = true;
+  std::cout << "[DEBUG] UseVarianceSplit=" 
+            << m_pcEncCfg->getUseVarianceSplit()
+            << " UseHogSplit=" 
+            << m_pcEncCfg->getUseHogSplit()
+            << " UseHogOriSplit=" 
+            << m_pcEncCfg->getUseHogOriSplit()
+            << std::endl;
+}
+
+
+	
+	
+	
+	
   unsigned      uiMaxWidth    = encCfg->getMaxCUWidth();
   unsigned      uiMaxHeight   = encCfg->getMaxCUHeight();
   ChromaFormat  chromaFormat  = encCfg->getChromaFormatIdc();

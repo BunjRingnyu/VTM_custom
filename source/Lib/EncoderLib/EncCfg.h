@@ -118,6 +118,8 @@ struct GOPEntry
   }
 };
 
+
+
 struct RPLEntry
 {
   int m_POC;
@@ -175,9 +177,10 @@ protected:
   bool      m_printSequenceMSE;
   bool      m_cabacZeroWordPaddingEnabled;
   
-  bool      m_useVarianceSplit; 
-  bool      m_useHogSplit;
-  bool      m_useHogOriSplit;
+  bool m_useVarianceSplit = false;
+  bool m_useHogSplit      = false;
+  bool m_useHogOriSplit   = false;
+  bool m_useCU64Split     = false; 
 
 #if JVET_S0179_CONDITIONAL_SIGNAL_GCI
   bool      m_gciPresentFlag;
@@ -2037,6 +2040,29 @@ public:
 
   const CfgVPSParameters& getVPSParameters() const                                  { return m_cfgVPSParameters; }
   void                    setVPSParameters(const CfgVPSParameters& cfg)             { m_cfgVPSParameters = cfg; }
+  
+  
+  // algo 
+   
+// setters
+void setUseVarianceSplit( bool b ) { m_useVarianceSplit = b; }
+void setUseHogSplit     ( bool b ) { m_useHogSplit      = b; }
+void setUseHogOriSplit  ( bool b ) { m_useHogOriSplit   = b; }
+void setUseCU64Split    ( bool b ) { m_useCU64Split     = b; }
+
+
+
+// getters (for EncCu)
+bool getUseVarianceSplit() const { return m_useVarianceSplit; }
+bool getUseHogSplit()      const { return m_useHogSplit; }
+bool getUseHogOriSplit()   const { return m_useHogOriSplit; }
+bool getUseCU64Split()     const { return m_useCU64Split; }
+  
+  
+  
+  
+  
+  
 };
 
 //! \}

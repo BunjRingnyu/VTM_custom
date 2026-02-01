@@ -117,7 +117,8 @@ public:
   
   bool      m_useVarianceSplit; 
   bool      m_useHogSplit;
-  bool      m_useHogOriSplit  
+  bool      m_useHogOriSplit;
+  bool      m_useCU64Split;   
 
 #if JVET_O0756_CALCULATE_HDRMETRICS
   std::chrono::duration<long long, ratio<1, 1000000000>> getMetricTime()    const { return m_metricTime; };
